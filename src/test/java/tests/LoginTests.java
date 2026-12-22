@@ -3,87 +3,96 @@ package tests;
 import models.login.BadRequestResponseModel;
 import models.login.UserAccessDataResponseModel;
 import models.registration.UserCredentialsModel;
-import models.registration.UserInfoResponseModel;
 import models.registration.UserValidationErrorResponseModel;
+import models.user.RegisteredUser;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
 import static data.TestData.*;
+import static io.qameta.allure.Allure.step;
 import static io.restassured.path.json.JsonPath.from;
 import static org.assertj.core.api.Assertions.assertThat;
 import static specs.AuthSpec.badRequestResponseSpec;
 import static specs.AuthSpec.successLoginResponseSpec;
 import static specs.RegistrationSpec.*;
 
+@DisplayName("Авторизация пользователя")
 public class LoginTests extends BaseTest {
 
-    static UserInfoResponseModel userRegistrationResponse;
-    static UserCredentialsModel userCredentials;
-
+    static RegisteredUser registeredUser;
 
     @BeforeAll
     static void createTestUser() {
-        userCredentials = new UserCredentialsModel(userName, password);
-
-        userRegistrationResponse = api.userApiClient
-                .sendRegistrationResponse(userCredentials)
-                .then()
-                .spec(successRegistrationResponseSpec)
-                .extract()
-                .as(UserInfoResponseModel.class);
+        registeredUser = helper.registerUser();
     }
 
     @Test
+    @DisplayName("Успешная авторизация")
     void shouldSuccessfullyAuthorize() {
-        UserAccessDataResponseModel response = api.authApiClient
-                .login(userCredentials)
-                .then()
-                .spec(successLoginResponseSpec)
-                .extract()
-                .as(UserAccessDataResponseModel.class);
+        UserAccessDataResponseModel response = step("Отправление запроса на авторизацию и получение ответа", () ->
+                api.authApiClient
+                        .login(registeredUser.credentials())
+                        .then()
+                        .spec(successLoginResponseSpec)
+                        .extract()
+                        .as(UserAccessDataResponseModel.class)
+        );
 
         String accessPayload = decodePayload(response.access());
         String refreshPayload = decodePayload(response.refresh());
 
-        assertThat(from(accessPayload).getString("token_type"))
-                .isEqualTo("access");
+        step("Проверка результата", () -> {
+            assertThat(from(accessPayload).getString("token_type"))
+                    .isEqualTo("access");
 
-        assertThat(from(refreshPayload).getString("token_type"))
-                .isEqualTo("refresh");
+            assertThat(from(refreshPayload).getString("token_type"))
+                    .isEqualTo("refresh");
 
-        assertThat(from(accessPayload).getInt("user_id"))
-                .isEqualTo(userRegistrationResponse.id());
+            assertThat(from(accessPayload).getInt("user_id"))
+                    .isEqualTo(registeredUser.user().id());
 
-        assertThat(from(refreshPayload).getInt("user_id"))
-                .isEqualTo(userRegistrationResponse.id());
+            assertThat(from(refreshPayload).getInt("user_id"))
+                    .isEqualTo(registeredUser.user().id());
+        });
     }
 
     @Test
+    @DisplayName("Ошибка авторизации при неверном пароле")
     void shouldHaveExceptionWhitWrongPassword() {
-       BadRequestResponseModel errorLoginModel = api.authApiClient
-                .login(new UserCredentialsModel(userCredentials.username(), "password"))
-                .then()
-                .spec(badRequestResponseSpec)
-                .extract()
-                .as(BadRequestResponseModel.class);
+        BadRequestResponseModel errorLoginModel = step("Отправление запроса на авторизацию с неверным паролем", () ->
+                api.authApiClient
+                        .login(new UserCredentialsModel(registeredUser.credentials().username(), "password"))
+                        .then()
+                        .spec(badRequestResponseSpec)
+                        .extract()
+                        .as(BadRequestResponseModel.class)
+        );
 
-        assertThat(errorLoginModel.detail()).isEqualTo(wrongUsernameOrPasswordText);
+        step("Проверка результата", () ->
+                assertThat(errorLoginModel.detail()).isEqualTo(wrongUsernameOrPasswordText)
+        );
     }
 
     @Test
+    @DisplayName("Ошибка авторизации при отсутствии логина и пароля")
     void shouldHaveExceptionWithoutCredentials() {
-        UserValidationErrorResponseModel response = api.authApiClient
-                .login(new UserCredentialsModel(null, null))
-                .then()
-                .spec(validationErrorResponseSpec)
-                .extract()
-                .as(UserValidationErrorResponseModel.class);
+        UserValidationErrorResponseModel response = step("Отправление запроса на авторизацию без логна и пароля", () ->
+                api.authApiClient
+                        .login(new UserCredentialsModel(null, null))
+                        .then()
+                        .spec(validationErrorResponseSpec)
+                        .extract()
+                        .as(UserValidationErrorResponseModel.class)
+        );
 
-        assertThat(response.username().getFirst()).isEqualTo(requiredFieldNorBeNullText);
-        assertThat(response.password().getFirst()).isEqualTo(requiredFieldNorBeNullText);
+        step("Проверка результата", () -> {
+            assertThat(response.username().getFirst()).isEqualTo(requiredFieldNorBeNullText);
+            assertThat(response.password().getFirst()).isEqualTo(requiredFieldNorBeNullText);
+        });
     }
 
     private String decodePayload(String token) {
