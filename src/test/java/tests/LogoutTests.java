@@ -2,71 +2,73 @@ package tests;
 
 import models.login.BadRequestResponseModel;
 import models.logout.LogoutRequestModel;
-import models.registration.UserCredentialsModel;
-import org.junit.jupiter.api.BeforeAll;
+import models.user.TestUser;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static data.TestData.*;
+import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 import static specs.AuthSpec.*;
-import static specs.RegistrationSpec.successRegistrationResponseSpec;
 
+@DisplayName("Разлогиневание пользователя")
 public class LogoutTests extends BaseTest {
 
-    static UserCredentialsModel userCredentials;
+    TestUser user;
 
-    @BeforeAll
-    static void createTestUser() {
-        userCredentials = new UserCredentialsModel(userName, password);
-
-        api.userApiClient
-                .sendRegistrationResponse(userCredentials)
-                .then()
-                .spec(successRegistrationResponseSpec);
+    @BeforeEach
+    void createTestUser() {
+        user = helper.createAuthorizedUser();
     }
 
     @Test
+    @DisplayName("Успешное разлогиневание пользователя")
     void shouldSuccessfullyLogout() {
-        String refresh = api.authApiClient
-                .login(userCredentials)
-                .then()
-                .extract()
-                .path("refresh");
+        String refresh = user.tokens().refresh();
 
-        api.authApiClient
-                .logout(new LogoutRequestModel(refresh))
-                .then()
-                .spec(successLogoutResponseSpec);
+        step("Отправление запроса на logout и проверка результата", () ->
+                api.authApiClient
+                        .logout(new LogoutRequestModel(refresh))
+                        .then()
+                        .spec(successLogoutResponseSpec)
+        );
     }
 
     @Test
+    @DisplayName("Ошибка при неправильном теле запроса")
     void shouldReturnExceptionWithInvalidContentType() {
-        String refresh = api.authApiClient
-                .login(userCredentials)
-                .then()
-                .extract()
-                .path("refresh");
+        String refresh = user.tokens().refresh();
 
-        BadRequestResponseModel errorLoginModel = api.authApiClient
-                .logout(refresh)
-                .then()
-                .spec(invalidContentTypeLogoutResponseSpec)
-                .extract()
-                .as(BadRequestResponseModel.class);
+        BadRequestResponseModel errorLoginModel = step("Отправление запроса на logout с неправильным телом запроса", () ->
+                api.authApiClient
+                        .logout(refresh)
+                        .then()
+                        .spec(invalidContentTypeLogoutResponseSpec)
+                        .extract()
+                        .as(BadRequestResponseModel.class)
+        );
 
-        assertThat(errorLoginModel.detail()).isEqualTo(invalidContentTypeErrorText);
+        step("Проверка результата", () ->
+                assertThat(errorLoginModel.detail()).isEqualTo(invalidContentTypeErrorText)
+        );
     }
 
     @Test
+    @DisplayName("Ошибка при невалидном токене")
     void shouldReturnExceptionWithInvalidToken() {
-        BadRequestResponseModel errorLoginModel = api.authApiClient
-                .logout(new LogoutRequestModel("token"))
-                .then()
-                .spec(badRequestResponseSpec)
-                .extract()
-                .as(BadRequestResponseModel.class);
+        BadRequestResponseModel errorLoginModel = step("Отправление запроса на logout c невалидным токеном", () ->
+                api.authApiClient
+                        .logout(new LogoutRequestModel("token"))
+                        .then()
+                        .spec(badRequestResponseSpec)
+                        .extract()
+                        .as(BadRequestResponseModel.class)
+        );
 
-        assertThat(errorLoginModel.detail()).isEqualTo(invalidTokenText);
-        assertThat(errorLoginModel.code()).isEqualTo(invalidTokenCode);
+        step("Проверка результата", () -> {
+            assertThat(errorLoginModel.detail()).isEqualTo(invalidTokenText);
+            assertThat(errorLoginModel.code()).isEqualTo(invalidTokenCode);
+        });
     }
 }
