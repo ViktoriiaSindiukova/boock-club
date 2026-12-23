@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "User validation error response",
+  "type": "object",
+  "properties": {
+    "bookTitle": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bookAuthors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "publicationYear": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "description": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "telegramChatLink": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "anyOf": [
+    {
+      "required": ["bookTitle"]
+    },
+    {
+      "required": ["bookAuthors"]
+    },
+    {
+      "required": ["publicationYear"]
+    },
+    {
+      "required": ["description"]
+    },
+    {
+      "required": ["telegramChatLink"]
+    }
+  ],
+  "additionalProperties": false
+}

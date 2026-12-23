@@ -1,14 +1,16 @@
 package tests;
 
 import api.ApiClient;
+import helpers.TestClubHelper;
 import io.restassured.RestAssured;
 import org.junit.jupiter.api.BeforeAll;
-import tests.helpers.TestUserHelper;
+import helpers.TestUserHelper;
 
 public class BaseTest {
 
     protected static final ApiClient api = new ApiClient();
     protected static final TestUserHelper helper = new TestUserHelper(api);
+    protected static final TestClubHelper clubHelper = new TestClubHelper(api);
 
     @BeforeAll
     public static void setUp() {

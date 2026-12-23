@@ -28,4 +28,12 @@ public class TestDataGenerator {
         return faker.internet().emailAddress();
     }
 
+    public static String getAuthor() {
+        return faker.credentials().username();
+    }
+
+    public static Integer getYear() {
+        return faker.timeAndDate().birthday().getYear();
+    }
+
 }
