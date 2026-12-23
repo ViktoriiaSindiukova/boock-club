@@ -1,4 +1,4 @@
-package tests.helpers;
+package helpers;
 
 import api.ApiClient;
 import data.TestDataGenerator;

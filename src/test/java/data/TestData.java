@@ -16,6 +16,14 @@ public class TestData {
 
     public static final String email = getEmail();
 
+    public static final String author = getAuthor();
+
+    public static final Integer publicationYear = getYear();
+
+    public static final String description = "Some description";
+
+    public static final String telegramUrl = "https://t.me/qa_guru";
+
     public static final String registrationIPRegexp = "^((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}"
             + "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)$";
 
@@ -38,4 +46,6 @@ public class TestData {
     public static String userNotFoundCode = "user_not_found";
 
     public static String authenticationErrorText = "Authentication credentials were not provided.";
+
+    public static String permissionDeniedText = "You do not have permission to perform this action.";
 }
