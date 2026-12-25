@@ -3,8 +3,8 @@ package helpers;
 import api.ApiClient;
 import data.TestDataGenerator;
 import models.login.UserAccessDataResponseModel;
-import models.registration.UserCredentialsModel;
-import models.registration.UserInfoResponseModel;
+import models.registration.request.UserCredentialsModel;
+import models.registration.response.UserInfoResponseModel;
 import models.user.RegisteredUser;
 import models.user.TestUser;
 

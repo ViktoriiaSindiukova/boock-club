@@ -1,4 +1,4 @@
-package models.user;
+package models.user.request;
 
 public record UserUpdateRequestModel(
         String username,

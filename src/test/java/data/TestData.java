@@ -47,5 +47,7 @@ public class TestData {
 
     public static String authenticationErrorText = "Authentication credentials were not provided.";
 
+    public static String noBookReviewMatchesText = "No BookReview matches the given query.";
+
     public static String permissionDeniedText = "You do not have permission to perform this action.";
 }

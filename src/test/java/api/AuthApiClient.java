@@ -2,7 +2,7 @@ package api;
 
 import io.restassured.response.Response;
 import models.logout.LogoutRequestModel;
-import models.registration.UserCredentialsModel;
+import models.registration.request.UserCredentialsModel;
 
 import static io.restassured.RestAssured.given;
 import static specs.BaseSpec.baseRequestSpec;

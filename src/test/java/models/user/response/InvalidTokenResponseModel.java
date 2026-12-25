@@ -1,4 +1,4 @@
-package models.user;
+package models.user.response;
 
 import java.util.List;
 

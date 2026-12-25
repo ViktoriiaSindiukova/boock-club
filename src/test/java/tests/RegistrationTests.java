@@ -1,8 +1,8 @@
 package tests;
 
-import models.registration.UserValidationErrorResponseModel;
-import models.registration.UserCredentialsModel;
-import models.registration.UserInfoResponseModel;
+import models.registration.response.UserValidationErrorResponseModel;
+import models.registration.request.UserCredentialsModel;
+import models.registration.response.UserInfoResponseModel;
 import models.user.RegisteredUser;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

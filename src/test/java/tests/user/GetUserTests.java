@@ -1,8 +1,8 @@
 package tests.user;
 
 import models.login.BadRequestResponseModel;
-import models.registration.UserInfoResponseModel;
-import models.user.InvalidTokenResponseModel;
+import models.registration.response.UserInfoResponseModel;
+import models.user.response.InvalidTokenResponseModel;
 import models.user.TestUser;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

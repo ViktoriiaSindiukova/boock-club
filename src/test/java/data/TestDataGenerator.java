@@ -29,7 +29,15 @@ public class TestDataGenerator {
     }
 
     public static String getAuthor() {
-        return faker.credentials().username();
+        return faker.book().author();
+    }
+
+    public static String getTitle() {
+        return faker.book().title();
+    }
+
+    public static String getReview() {
+        return faker.lorem().sentence();
     }
 
     public static Integer getYear() {

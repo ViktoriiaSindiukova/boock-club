@@ -1,8 +1,8 @@
 package tests.user;
 
-import models.registration.UserInfoResponseModel;
-import models.user.UserUpdateRequestModel;
-import models.user.UserUpdateValidationErrorResponseModel;
+import models.registration.response.UserInfoResponseModel;
+import models.user.request.UserUpdateRequestModel;
+import models.user.response.UserUpdateValidationErrorResponseModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

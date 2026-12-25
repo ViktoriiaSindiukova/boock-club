@@ -1,4 +1,4 @@
-package models.registration;
+package models.registration.response;
 
 public record UserInfoResponseModel(
         int id,

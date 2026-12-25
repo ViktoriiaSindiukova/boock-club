@@ -1,6 +1,6 @@
 package tests.user;
 
-import models.user.InvalidTokenResponseModel;
+import models.user.response.InvalidTokenResponseModel;
 import models.user.TestUser;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

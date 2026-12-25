@@ -1,4 +1,4 @@
-package models.clubs;
+package models.clubs.request;
 
 public record CreateClubRequestModel(
         String bookTitle,

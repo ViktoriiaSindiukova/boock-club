@@ -2,8 +2,8 @@ package tests;
 
 import models.login.BadRequestResponseModel;
 import models.login.UserAccessDataResponseModel;
-import models.registration.UserCredentialsModel;
-import models.registration.UserValidationErrorResponseModel;
+import models.registration.request.UserCredentialsModel;
+import models.registration.response.UserValidationErrorResponseModel;
 import models.user.RegisteredUser;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;

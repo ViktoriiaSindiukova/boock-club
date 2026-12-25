@@ -1,4 +1,4 @@
-package models.registration;
+package models.registration.request;
 
 public record UserCredentialsModel(
         String username,

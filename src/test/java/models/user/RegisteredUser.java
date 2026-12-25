@@ -1,7 +1,7 @@
 package models.user;
 
-import models.registration.UserCredentialsModel;
-import models.registration.UserInfoResponseModel;
+import models.registration.request.UserCredentialsModel;
+import models.registration.response.UserInfoResponseModel;
 
 public record RegisteredUser(
         UserCredentialsModel credentials,

@@ -1,8 +1,8 @@
 package api;
 
 import io.restassured.response.Response;
-import models.registration.UserCredentialsModel;
-import models.user.UserUpdateRequestModel;
+import models.registration.request.UserCredentialsModel;
+import models.user.request.UserUpdateRequestModel;
 
 import static io.restassured.RestAssured.given;
 import static specs.BaseSpec.baseRequestSpec;
