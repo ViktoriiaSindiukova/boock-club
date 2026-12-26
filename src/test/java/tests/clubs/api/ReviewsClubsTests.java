@@ -18,6 +18,7 @@ import tests.BaseTest;
 import java.util.Map;
 
 import static data.TestData.*;
+import static data.TestDataGenerator.getBoockClub;
 import static data.TestDataGenerator.getReview;
 import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -38,14 +39,7 @@ public class ReviewsClubsTests extends BaseTest {
 
     @BeforeEach
     void createClub() {
-        CreateClubRequestModel data = new CreateClubRequestModel(
-                TestDataGenerator.getAuthor(),
-                TestDataGenerator.getTitle(),
-                TestDataGenerator.getYear(),
-                description,
-                telegramUrl
-        );
-
+        CreateClubRequestModel data = getBoockClub();
         club = clubHelper.createClub(user.tokens().access(), data);
     }
 

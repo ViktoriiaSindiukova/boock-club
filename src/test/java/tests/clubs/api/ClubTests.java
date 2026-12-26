@@ -1,6 +1,5 @@
 package tests.clubs.api;
 
-import data.TestDataGenerator;
 import models.clubs.response.ClubResponseModel;
 import models.clubs.request.CreateClubRequestModel;
 import models.clubs.response.ValidationErrorClubResponseModel;
@@ -14,6 +13,7 @@ import tests.BaseTest;
 import java.util.Map;
 
 import static data.TestData.*;
+import static data.TestDataGenerator.getBoockClub;
 import static data.TestDataGenerator.getTitle;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -21,7 +21,7 @@ import static io.qameta.allure.Allure.step;
 import static specs.ClubSpec.*;
 import static specs.UserSpec.noContentResponseSpec;
 
-@DisplayName("Клубы пользователей")
+@DisplayName("Книжные клубы")
 public class ClubTests extends BaseTest {
 
     static TestUser user;
@@ -34,7 +34,7 @@ public class ClubTests extends BaseTest {
     @Test
     @DisplayName("Успешное создание клуба")
     void shouldSuccessfullyCreateClub() {
-        CreateClubRequestModel newClub = getNewClub();
+        CreateClubRequestModel newClub = getBoockClub();
         ClubResponseModel response = clubHelper.createClub(user.tokens().access(), newClub);
 
         step("Порверка ответа", () -> {
@@ -51,7 +51,7 @@ public class ClubTests extends BaseTest {
     @DisplayName("Ошибка создания клуба. Description не может быть null")
     void shouldReturnErrorWhenDescriptionIsNull() {
         CreateClubRequestModel newClub = new CreateClubRequestModel(
-                TestDataGenerator.getUserName(),
+                getTitle(),
                 author,
                 publicationYear,
                 null,
@@ -74,7 +74,7 @@ public class ClubTests extends BaseTest {
     @Test
     @DisplayName("Успешное получение информации о клубе по id")
     void shouldSuccessfullyGetClubById() {
-        CreateClubRequestModel newClub = getNewClub();
+        CreateClubRequestModel newClub = getBoockClub();
         ClubResponseModel response = clubHelper.createClub(user.tokens().access(), newClub);
 
         ClubResponseModel clubInfo = step("Отправление get запроса с передачей id созданного клуба", () ->
@@ -99,7 +99,7 @@ public class ClubTests extends BaseTest {
     @Test
     @DisplayName("Успешное изменение поля description у клуба")
     void shouldSuccessfullyUpdateClubById() {
-        CreateClubRequestModel newClub = getNewClub();
+        CreateClubRequestModel newClub = getBoockClub();
         ClubResponseModel response = clubHelper.createClub(user.tokens().access(), newClub);
 
         ClubResponseModel clubInfo = step("Отправление patch запроса на изменение поля description", () ->
@@ -127,7 +127,7 @@ public class ClubTests extends BaseTest {
     @Test
     @DisplayName("Успешное удаление клуба по id")
     void shouldSuccessfullyDeleteClubById() {
-        CreateClubRequestModel newClub = getNewClub();
+        CreateClubRequestModel newClub = getBoockClub();
         ClubResponseModel response = clubHelper.createClub(user.tokens().access(), newClub);
 
         step("Отправление запроса на удаление клуба по id и получение статуса 204", () ->
@@ -144,7 +144,7 @@ public class ClubTests extends BaseTest {
     @Test
     @DisplayName("Ошибка удаления клуба, если пользователь не является его создателем")
     void shouldReturnForbiddenWhenDeletingAnotherUsersClub() {
-        CreateClubRequestModel newClub = getNewClub();
+        CreateClubRequestModel newClub = getBoockClub();
         TestUser anotherUser = helper.createAuthorizedUser();
 
         ClubResponseModel club = step("Создаём клуб от имени нового пользователя", () ->
@@ -166,17 +166,6 @@ public class ClubTests extends BaseTest {
         step("Проверка текста ошибки", () ->
                 assertThat(errorResponse.detail()).isEqualTo(permissionDeniedText)
         );
-    }
-
-    private CreateClubRequestModel getNewClub() {
-        return new CreateClubRequestModel(
-                getTitle(),
-                author,
-                publicationYear,
-                description,
-                telegramUrl
-        );
-
     }
 
 }

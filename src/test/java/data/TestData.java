@@ -1,6 +1,5 @@
 package data;
 
-import org.codehaus.groovy.ast.expr.GStringExpression;
 
 import static data.TestDataGenerator.*;
 
@@ -27,6 +26,7 @@ public class TestData {
     public static final String registrationIPRegexp = "^((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}"
             + "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)$";
 
+    // Errors Text
     public static final String alreadyExistsUserText = "A user with that username already exists.";
 
     public static final String  requiredFieldNorBeNullText = "This field may not be null.";

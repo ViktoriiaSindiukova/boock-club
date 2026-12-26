@@ -33,6 +33,7 @@ dependencies {
             "org.assertj:assertj-core:3.27.7",
             "io.qameta.allure:allure-selenide:2.32.0",
             "io.qameta.allure:allure-rest-assured:2.32.0",
+            "com.codeborne:selenide:7.14.0"
     )
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
