@@ -51,7 +51,7 @@ public class ClubApiClient {
         return given()
                 .spec(baseRequestSpec)
                 .when()
-                .get("/clubs/reviews/" + id + "/");
+                .get("/clubs/reviews/?club=" + id);
 
     }
 
