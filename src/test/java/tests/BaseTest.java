@@ -10,9 +10,7 @@ import pages.clubs.ClubPage;
 import pages.clubs.CreateClubPage;
 import pages.clubs.MainPage;
 
-import static com.codeborne.selenide.Configuration.browser;
-import static com.codeborne.selenide.Configuration.browserSize;
-import static com.codeborne.selenide.Configuration.baseUrl;
+import static com.codeborne.selenide.Configuration.*;
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 
 public class BaseTest {
@@ -33,6 +31,7 @@ public class BaseTest {
         browser = System.getProperty("browser", "chrome");
         browserSize = System.getProperty("browserSize","1920x1080");
         baseUrl = System.getProperty("baseUrl", "https://book-club.qa.guru");
+        remote = System.getProperty("remoteUrl", "https://user1:1234@selenoid.qa.guru/wd/hub");
     }
 
     @AfterEach
