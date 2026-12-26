@@ -9,7 +9,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import pages.BasePage;
 import pages.clubs.components.ClubCardComponent;
-import tests.BaseTest;
+import tests.BaseUiTest;
 
 import static com.codeborne.selenide.Selenide.confirm;
 import static data.TestDataGenerator.getBoockClub;
@@ -17,7 +17,7 @@ import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DisplayName("Книжные клубы [UI]")
-public class ClubUiTests extends BaseTest {
+public class ClubUiTests extends BaseUiTest {
 
     static TestUser user;
 

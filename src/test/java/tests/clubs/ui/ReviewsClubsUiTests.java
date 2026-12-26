@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import pages.BasePage;
 import pages.clubs.components.ClubCardComponent;
 import pages.clubs.components.ReviewCardComponent;
-import tests.BaseTest;
+import tests.BaseUiTest;
 
 import static com.codeborne.selenide.Selenide.confirm;
 import static data.TestDataGenerator.*;
@@ -19,7 +19,7 @@ import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DisplayName("Отзывы к книжным клубам [UI]")
-public class ReviewsClubsUiTests extends BaseTest {
+public class ReviewsClubsUiTests extends BaseUiTest {
 
     static TestUser user;
     ClubResponseModel club;
