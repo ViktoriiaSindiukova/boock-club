@@ -4,6 +4,7 @@ import models.clubs.request.CreateClubRequestModel;
 import models.clubs.response.ClubResponseModel;
 import models.user.TestUser;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import pages.BasePage;
@@ -23,6 +24,10 @@ public class ClubUiTests extends BaseTest {
     @BeforeAll
     static void getUser() {
         user = helper.createAuthorizedUser();
+    }
+
+    @BeforeEach
+    void openBrowser() {
         BasePage.setSession(
                 user.user(),
                 user.tokens().access(),
@@ -69,9 +74,9 @@ public class ClubUiTests extends BaseTest {
         myClubCard.openClubPage();
 
         clubPage.waitForPageLoaded();
+        clubPage.clickLeaveButton();
 
         step("Подтверждаем попытку покинуть клуб", () -> {
-            clubPage.clickLeaveButton();
             confirm();
         });
 
@@ -119,10 +124,6 @@ public class ClubUiTests extends BaseTest {
         );
 
         mainPage.clickMyClubsButton();
-
-        step("Проверяем системное сообщение об ошибке", () ->
-                assertThat(mainPage.getResults())
-                        .isEqualTo("Клубы не найдены")
-        );
+        mainPage.checkDeleteClub(response.bookTitle());
     }
 }

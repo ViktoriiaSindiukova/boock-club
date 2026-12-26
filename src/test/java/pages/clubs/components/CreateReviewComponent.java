@@ -25,7 +25,7 @@ public class CreateReviewComponent {
         saveButton.click();
     }
 
-    @Step("Оставляем пустым поле \"Оценка\" и сохраняем отзыв")
+    @Step("Очищаем поле \"Оценка\" и сохраняем отзыв")
     public void setEmptyValueInAssessmentAndSave() {
         assessment.shouldBe(visible).click();
         assessment.sendKeys(Keys.chord(Keys.CONTROL, "a"));

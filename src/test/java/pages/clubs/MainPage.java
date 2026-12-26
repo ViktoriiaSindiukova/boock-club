@@ -5,8 +5,7 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import pages.clubs.components.ClubCardComponent;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
 public class MainPage {
@@ -32,16 +31,17 @@ public class MainPage {
     }
 
     @Step("Проверяем, что клуб с названием {bookTitle} отображается в списке")
-    public ClubCardComponent getClubByTitle(String title) {
+    public ClubCardComponent getClubByTitle(String bookTitle) {
         return new ClubCardComponent(
-                clubCards.findBy(text(title))
+                clubCards.findBy(text(bookTitle))
                         .shouldBe(visible)
         );
     }
 
     @Step("Проверяем, что клубов в списке нет")
-    public String getResults() {
-        return noResults.shouldBe(visible).text();
+    public void checkDeleteClub(String bookTitle) {
+        clubCards.findBy(text(bookTitle))
+                .shouldNot(exist);
     }
 
     @Step("Выбираем первую карточку книжного клуба")

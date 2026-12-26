@@ -1,7 +1,10 @@
 package tests;
 
 import api.ApiClient;
+import com.codeborne.selenide.logevents.SelenideLogger;
+import helpers.Attach;
 import helpers.TestClubHelper;
+import io.qameta.allure.selenide.AllureSelenide;
 import io.restassured.RestAssured;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -32,10 +35,19 @@ public class BaseTest {
         browserSize = System.getProperty("browserSize","1920x1080");
         baseUrl = System.getProperty("baseUrl", "https://book-club.qa.guru");
         remote = System.getProperty("remoteUrl", "https://user1:1234@selenoid.qa.guru/wd/hub");
+
+        SelenideLogger.addListener(
+                "Allure", new AllureSelenide()
+                        .screenshots(true)
+                        .savePageSource(true)
+        );
     }
 
     @AfterEach
     void tearDown() {
+        Attach.screenshotAs("Allure");
+        Attach.browserConsoleLogs();
+
         closeWebDriver();
     }
 }

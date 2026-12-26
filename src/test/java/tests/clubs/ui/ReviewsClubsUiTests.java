@@ -27,17 +27,18 @@ public class ReviewsClubsUiTests extends BaseTest {
     @BeforeAll
     static void getUser() {
         user = helper.createAuthorizedUser();
-        BasePage.setSession(
-                user.user(),
-                user.tokens().access(),
-                user.tokens().refresh()
-        );
     }
 
     @BeforeEach
     void createClub() {
         CreateClubRequestModel data = getBoockClub();
         club = clubHelper.createClub(user.tokens().access(), data);
+
+        BasePage.setSession(
+                user.user(),
+                user.tokens().access(),
+                user.tokens().refresh()
+        );
     }
 
     @Test

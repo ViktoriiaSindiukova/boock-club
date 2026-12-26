@@ -34,7 +34,6 @@ public class ClubPage extends BasePage {
         addReviewButton.click();
     }
 
-    @Step("Проверяем сообщение об ошибке")
     public String getErrorMessage() {
         return errorMessage.shouldBe(visible).getText();
     }
