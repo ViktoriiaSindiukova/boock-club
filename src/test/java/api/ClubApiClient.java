@@ -55,6 +55,15 @@ public class ClubApiClient {
 
     }
 
+    public Response getReviewById(Integer id) {
+        return given()
+                .spec(baseRequestSpec)
+                .when()
+                .get("/clubs/reviews/" + id + "/");
+
+    }
+
+
     public Response createReview(String accessToken, CreateClubReviewRequestModel review) {
         return given()
                 .spec(baseRequestSpec)

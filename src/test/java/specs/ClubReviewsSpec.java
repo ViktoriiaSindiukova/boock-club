@@ -16,6 +16,14 @@ public class ClubReviewsSpec {
             ))
             .build();
 
+    public static ResponseSpecification successfulGetClubReviewResponseSpec = new ResponseSpecBuilder()
+            .log(ALL)
+            .expectStatusCode(200)
+            .expectBody(matchesJsonSchemaInClasspath(
+                    "schemas/club/ClubReviewResponseSchema.json"
+            ))
+            .build();
+
     public static ResponseSpecification successfulCreateReviewResponseSpec = new ResponseSpecBuilder()
             .log(ALL)
             .expectStatusCode(201)

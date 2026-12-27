@@ -97,11 +97,36 @@ public class ReviewsClubsTests extends BaseTest {
     }
 
     @Test
+    @DisplayName("Успешное получение отзыва по id")
+    void shouldSuccessfullyGetReviewsById() {
+        CreateClubReviewRequestModel review = createReview();
+        ClubReviewModel addedReview = clubHelper.createReview(user.tokens().access(), review);
+
+        ClubReviewModel reviewResponse = step("Получение отзыва", () ->
+                api.clubApiClient
+                        .getReviewById(addedReview.id())
+                        .then()
+                        .spec(successfulGetClubReviewResponseSpec)
+                        .extract().as(ClubReviewModel.class)
+        );
+
+        step("Проверка отзыва на соотвествие", () -> {
+            assertThat(reviewResponse.club()).isEqualTo(club.id());
+            assertThat(reviewResponse.assessment()).isEqualTo(addedReview.assessment());
+            assertThat(reviewResponse.review()).isEqualTo(addedReview.review());
+            assertThat(reviewResponse.readPages()).isEqualTo(addedReview.readPages());
+            assertThat(reviewResponse.user().id()).isEqualTo(addedReview.user().id());
+        });
+    }
+
+    @Test
     @DisplayName("Ошибка получения отзывов, если клуба не существует")
     void shouldReturnErrorIfClubNotExists() {
-        api.clubApiClient.deleteClubById(user.tokens().access(), club.id())
-                .then()
-                .spec(noContentResponseSpec);
+        step("Удаление клуба по id", () ->
+                api.clubApiClient.deleteClubById(user.tokens().access(), club.id())
+                        .then()
+                        .spec(noContentResponseSpec)
+        );
 
         BadRequestResponseModel response = step("Получение отзыва несуществующего клуба", () ->
                 api.clubApiClient
